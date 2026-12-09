@@ -1,0 +1,56 @@
+model:
+  name: EfficientNet3D_BNN
+  num_parameters: 5300000
+  depth: medium
+  base_lr: 0.001
+  base_dropout: 0.5
+  mc_dropout_rate: 0.6
+  evidential_dropout_rate: 0.6
+  evidential_lambda_reg: 0.2
+  evidential_warmup_epochs: 20
+  evidential_lr_scale: 0.7
+  weight_decay: 0.0001
+  grad_clip_norm: 1.0
+
+defaults:
+  train:
+    num_epochs: 300
+    batch_size: 16
+    patience: 25
+    min_delta: 0.0005
+    num_workers: 4
+  eval:
+    n_mc_samples: 50
+    uncertainty_metric: auto
+  data:
+    spatial_size: 48
+  loss:
+    w_min: 0.7
+    w_max: 1.5
+    gamma: 2.0
+    lambda_cal: 0.03
+    ece_bins: 15
+    ece_sigma: 0.08
+    evidential_anneal_epochs: null
+
+datasets:
+  nodulemnist: {}
+  lidc:
+    data:
+      lidc_cache_train: ./cache/train
+      lidc_cache_val: ./cache/val
+      lidc_cache_test: ./cache/test
+
+modes:
+  baseline: {}
+  mc_dropout: {}
+  evidential:
+    loss:
+      evidential_anneal_epochs: 20
+  static_weights: {}
+  calibration_aware:
+    loss:
+      lambda_cal: 0.03
+      ece_bins: 15
+      ece_sigma: 0.08
+
