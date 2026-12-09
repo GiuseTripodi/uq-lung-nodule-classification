@@ -180,3 +180,6 @@ logs/
 results/
 *.pt
 *.pth
+
+# Paper PDF (not redistributed; see DOI link in README)
+Uncertainty_driven_training_for_three_dimensional_calibrated_lung_nodule_classification.pdf

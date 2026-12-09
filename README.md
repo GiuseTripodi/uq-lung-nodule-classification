@@ -1,7 +1,13 @@
 # Uncertainty-Driven Training for 3D Calibrated Lung Nodule Classification
 
-Code for the paper **"Uncertainty-driven training for three-dimensional calibrated lung nodule classification"**
-(G. Tripodi, A. De Rosis, S. Rezaeiravesh — The University of Manchester).
+[![Paper](https://img.shields.io/badge/Paper-ICANN%202026-blue)](https://link.springer.com/chapter/10.1007/978-3-032-38407-2_21)
+[![DOI](https://img.shields.io/badge/DOI-10.1007%2F978--3--032--38407--2__21-informational)](https://doi.org/10.1007/978-3-032-38407-2_21)
+
+Official code for the paper **"Uncertainty-Driven Training for Three-Dimensional Calibrated Lung Nodule Classification"**
+(G. Tripodi, A. De Rosis, S. Rezaeiravesh — The University of Manchester),
+published in *Artificial Neural Networks and Machine Learning – ICANN 2026*, Lecture Notes in Computer Science, Springer, pp. 260–271.
+
+📄 **Paper:** <https://doi.org/10.1007/978-3-032-38407-2_21>
 
 Deep 3D classifiers for CT lung nodules are often accurate but **overconfident**. This repository
 implements a training framework in which **per-class uncertainty, estimated on a held-out validation
@@ -9,8 +15,12 @@ set, is fed back into the loss** to reweight classes that are both under-perform
 improving probability calibration without sacrificing accuracy.
 
 <p align="center">
-  <em>3D CT patch → 3D backbone → MC Dropout / Evidential uncertainty on validation set →
-  class reweighting → weighted loss → temperature scaling → calibrated probabilities</em>
+  <img src="assets/overview.png" alt="Overview of the uncertainty-driven training framework" width="100%">
+</p>
+<p align="center">
+  <em>Overview of the framework (Fig. 1 of the paper). Epistemic/aleatoric uncertainty estimated on the
+  validation set (via MC Dropout or Evidential Deep Learning) drives class reweighting in the loss;
+  post-hoc temperature scaling yields calibrated test-time probabilities.</em>
 </p>
 
 ## Highlights
@@ -49,7 +59,15 @@ On **LIDC-IDRI** (809 nodules, patient-level split), after temperature scaling:
 - **Temperature scaling** is highly effective across all configurations (typically 25–60% relative ECE reduction).
 - **EDL** adds only modest training overhead and is ~70–80% faster at inference than MCD.
 
-Results generalise to **NoduleMNIST3D** (MedMNIST v2). See the paper for complete tables.
+<p align="center">
+  <img src="assets/results.png" alt="Accuracy vs AUROC-ED and risk-coverage curves" width="100%">
+</p>
+<p align="center">
+  <em>(Fig. 2 of the paper) Left: post-calibration accuracy vs. uncertainty quality (AUROC-ED) per training mode,
+  averaged over architectures. Right: risk–coverage curves for selective prediction (mean ± 1 std across architectures).</em>
+</p>
+
+Results generalise to **NoduleMNIST3D** (MedMNIST v2). See the [paper](https://doi.org/10.1007/978-3-032-38407-2_21) for complete tables.
 
 ## Repository structure
 
@@ -142,9 +160,14 @@ If you use this code, please cite:
 
 ```bibtex
 @inproceedings{tripodi2026uncertainty,
-  title     = {Uncertainty-driven training for three-dimensional calibrated lung nodule classification},
+  title     = {Uncertainty-Driven Training for Three-Dimensional Calibrated Lung Nodule Classification},
   author    = {Tripodi, Giuseppe and De Rosis, Alessandro and Rezaeiravesh, Saleh},
-  booktitle = {VENUE},
-  year      = {YEAR}
+  booktitle = {Artificial Neural Networks and Machine Learning -- ICANN 2026},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer Nature Switzerland},
+  pages     = {260--271},
+  year      = {2026},
+  doi       = {10.1007/978-3-032-38407-2_21},
+  url       = {https://doi.org/10.1007/978-3-032-38407-2_21}
 }
 ```
