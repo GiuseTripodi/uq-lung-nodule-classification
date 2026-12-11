@@ -3,7 +3,7 @@
 [![Paper](https://img.shields.io/badge/Paper-ICANN%202026-blue)](https://link.springer.com/chapter/10.1007/978-3-032-38407-2_21)
 [![DOI](https://img.shields.io/badge/DOI-10.1007%2F978--3--032--38407--2__21-informational)](https://doi.org/10.1007/978-3-032-38407-2_21)
 
-Official code for the paper **"Uncertainty-Driven Training for Three-Dimensional Calibrated Lung Nodule Classification"**
+Code for the paper **"Uncertainty-Driven Training for Three-Dimensional Calibrated Lung Nodule Classification"**
 (G. Tripodi, A. De Rosis, S. Rezaeiravesh — The University of Manchester),
 published in *Artificial Neural Networks and Machine Learning – ICANN 2026*, Lecture Notes in Computer Science, Springer, pp. 260–271.
 
